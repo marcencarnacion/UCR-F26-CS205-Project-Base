@@ -1,113 +1,104 @@
-# CS205 Final Project (Fall 2026): AI-Assisted Feature Development
+# Health Tracking App
 
-## Overview
+Health Tracking App is a mood tracker extended into a health and wellness dashboard for UCR CS205. Built with AI coding agents, it lets you record mood, sleep, water, and exercise, then review your activity and trends in one place.
 
-For this final project, you will use **AI coding agents** to extend a simple Mood Tracking web application into a more full-featured health and wellness platform. The base app lets users log their mood on a 1-5 scale, view daily/weekly graphs, and import/export data as JSON.
+**Live demo:** https://your-demo-url-here.example
 
-Your job is to **leverage AI tools to plan, build, and ship new features** on top of this codebase. This project is less about writing every line by hand and more about learning to effectively collaborate with AI to produce quality software quickly.
+## Features
 
----
-
-## Table of Contents
-- [Submission Guidelines](#submission-guidelines)
-- [Getting Started](#getting-started)
-- [Base App Overview](#base-app-overview)
-- [Project Structure](#project-structure)
-- [Feature Suggestions](#feature-suggestions)
-- [Grading Rubric](#grading-rubric)
-- [AI Agent Shortcomings (Read This!)](#ai-agent-shortcomings-read-this)
-- [AI Coding Agents (Free for Students)](#ai-coding-agents-free-for-students)
-
-
----
-## Submission Guidelines
-
-1. **Code**: Push your final code to a GitHub repository and add [@FYYFU](https://github.com/FYYFU) as a collaborator
-2. **AI Usage Summary**: Include a brief section in your repo (e.g., `AI_USAGE.md`) describing:
-   - Which AI tools did you use?
-   - How they helped (planning, coding, debugging, etc.)
-   - Any limitations or issues you ran into
-3. **In-Person Presentation**: Prepare a short presentation with a live demo of your features.
-4. **Deadline**: See the course syllabus for the due date
-
----
+- **Dark mode:** Choose a dark appearance or follow your system preference.
+- **Custom themes and color schemes:** Select light, dark, or system mode; choose a preset palette or set a custom accent color.
+- **Sleep tracker:** Record bedtime, wake time, and sleep quality; review sleep history and charts.
+- **Water tracker with goals:** Log water in ounces or milliliters, set a daily goal, and track progress.
+- **Exercise tracker with weekly goals:** Log workouts, duration, and optional distance and calories; track progress toward a weekly minutes goal.
+- **Mood calendar:** Browse mood entries by date.
+- **Statistics dashboard with date filters:** Review health summaries and trends for preset or custom date ranges.
+- **Demo data generator:** Add correlated sample entries across trackers for exploring charts and insights.
+- **Journal notes and tags:** Add an optional note and tags to each mood entry.
+- **Insights tab:** Explore sleep, exercise, and water correlations with mood using Pearson r, scatter plots, and mood averages by tag.
+- **Today progress and streaks:** See daily mood, sleep, water, and exercise progress alongside current and longest streaks on the dashboard.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm or yarn
-- An AI coding agent (see [AI Coding Agents](#ai-coding-agents-free-for-students))
+- Node.js 18 or higher
+- npm
 
-### Installation
+### Install and run
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-Open your browser to `http://localhost:5173`.
+Open the local URL printed by Vite (by default, `http://localhost:5173`).
 
-### Building for Production
+### Build
 
 ```bash
 npm run build
 ```
 
-The built files will be in the `dist` directory.
+The production build is written to `dist/`.
 
----
+## Tech stack
 
-## Base App Overview
-
-The starter app is a **Mood Tracking** web app with the following features:
-
-- **Mood Logging** - Record mood on a 1-5 scale with automatic timestamps
-- **Daily Graph** - Line chart of mood entries throughout the current day
-- **Weekly Graph** - Bar chart of average daily mood over the last 7 days
-- **History View** - All-time mood entries organized by date
-- **Data Management** - Export/import mood data as JSON files
-- **Local Persistence** - Data saved to browser localStorage (no backend)
-
-### Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| UI Framework | React 18 |
-| Build Tool | Vite |
-| Styling | Tailwind CSS |
+| Area | Technology |
+|---|---|
+| UI | React 18 |
+| Build and development server | Vite 5 |
+| Styling | Tailwind CSS 3 |
 | Charts | Recharts |
-| Storage | Browser localStorage |
+| Persistence | Browser `localStorage`; optional JSON file access in supported browsers |
 
----
+## Project structure
 
-## Project Structure
-
-```
+```text
 src/
-├── modules/                      # Feature modules
-│   └── MoodTracker.jsx           # Mood tracking input and display
-├── components/                   # Reusable UI components
-│   ├── DailyGraph.jsx            # Daily analytics chart
-│   ├── WeeklyGraph.jsx           # Weekly analytics chart
-│   ├── HistoryView.jsx           # All-time history view
-│   └── FileManager.jsx           # Data import/export UI
-├── context/                      # State management
-│   └── HealthDataContext.jsx     # Central data store (React Context)
-├── utils/                        # Helper functions
-│   ├── helpers.js                # Date/time utilities
-│   ├── storage.js                # localStorage operations
-│   └── fileOperations.js         # File import/export logic
-├── App.jsx                       # Main app with tab navigation
-├── main.jsx                      # Entry point
-└── index.css                     # Global styles
+├── App.jsx
+├── main.jsx
+├── index.css
+├── components/
+│   ├── DailyGraph.jsx
+│   ├── DashboardTab.jsx
+│   ├── DemoBadge.jsx
+│   ├── ExerciseGraph.jsx
+│   ├── FileManager.jsx
+│   ├── HistoryView.jsx
+│   ├── SleepGraph.jsx
+│   ├── StatisticsChart.jsx
+│   ├── ThemeSettings.jsx
+│   └── WeeklyGraph.jsx
+├── context/
+│   ├── HealthDataContext.jsx
+│   └── ThemeContext.jsx
+├── modules/
+│   ├── ExerciseTracker.jsx
+│   ├── InsightsDashboard.jsx
+│   ├── MoodCalendar.jsx
+│   ├── MoodTracker.jsx
+│   ├── SleepTracker.jsx
+│   ├── StatisticsDashboard.jsx
+│   └── WaterTracker.jsx
+└── utils/
+    ├── correlations.js
+    ├── demoDataGenerator.js
+    ├── exerciseUtils.js
+    ├── fileOperations.js
+    ├── helpers.js
+    ├── moodCalendar.js
+    ├── moodHelpers.js
+    ├── sleepHelpers.js
+    ├── statistics.js
+    ├── storage.js
+    ├── streaks.js
+    └── waterUtils.js
 ```
 
-### Data Format
+## Data format
+
+Exported health data uses this JSON structure. Entries are illustrative; mood dates use the app's displayed date format, while tracker dates use `YYYY-MM-DD`.
 
 ```json
 {
@@ -116,159 +107,53 @@ src/
       "id": 1705320000000,
       "mood": 4,
       "timestamp": "2024-01-15T12:00:00.000Z",
+      "date": "1/15/2024",
       "time": "12:00 PM",
-      "date": "1/15/2024"
+      "note": "A calm and productive day.",
+      "tags": ["Work", "Relaxed"]
     }
-  ]
+  ],
+  "sleepEntries": [
+    {
+      "id": 1705320000001,
+      "date": "2024-01-15",
+      "bedtime": "22:30",
+      "wakeTime": "06:30",
+      "durationHours": 8,
+      "quality": 4
+    }
+  ],
+  "waterEntries": [
+    {
+      "id": 1705320000002,
+      "date": "2024-01-15",
+      "time": "08:00",
+      "amount": 250,
+      "unit": "ml",
+      "amountMl": 250
+    }
+  ],
+  "waterGoal": {
+    "amount": 2000,
+    "unit": "ml"
+  },
+  "exerciseEntries": [
+    {
+      "id": 1705320000003,
+      "date": "2024-01-15",
+      "type": "Walking",
+      "durationMinutes": 30,
+      "distance": 2,
+      "distanceUnit": "km",
+      "calories": 120,
+      "notes": ""
+    }
+  ],
+  "exerciseGoalMinutes": 150,
+  "exportedAt": "2024-01-15T12:05:00.000Z"
 }
 ```
----
 
-## Feature Suggestions
+## Security and data handling
 
-The base app is intentionally minimal. Here are some ideas to get you started, organized by category. You are **not limited to this list** - creative and original features are encouraged.
-
-### New Trackers
-
-Extend beyond mood tracking into a broader health/wellness platform:
-
-- **Sleep Tracker** - Log hours slept, sleep quality, bedtime/wake time
-- **Water Intake** - Track daily water consumption with goal setting
-- **Exercise Log** - Record workouts, duration, calories burned
-- **Meal/Nutrition Tracker** - Log meals, calorie counting
-- **Medication Reminders** - Track medications and dosage schedules
-- **Journal/Notes** - Free-form text entries attached to mood logs
-
-### Better Analytics
-
-- **Monthly/yearly trend charts** with date range selectors
-- **Correlation analysis** - e.g., does sleep affect mood?
-- **Streaks and goals** - track consistency and daily goals
-- **Statistics dashboard** - averages, best/worst days, patterns
-- **Mood calendar heatmap** - GitHub-style contribution grid for mood
-
-### User Experience
-
-- **Dark mode** toggle
-- **Custom themes** and color schemes
-- **Onboarding flow** for new users
-- **Responsive mobile design** improvements
-- **Accessibility improvements** (screen reader support, keyboard navigation)
-- **Notifications/reminders** to log mood at set times
-- **Multi-language support** (i18n)
-
-### Backend and Data
-
-- **User authentication** - login/signup with email or OAuth
-- **Cloud database** - store data server-side (Firebase, Supabase, etc.)
-- **Multi-device sync** - access data from any device
-- **Data encryption** - protect sensitive health data
-- **REST API** - build a proper backend with Express, FastAPI, etc.
-- **Social features** - share mood summaries, group challenges
-
----
-
-## Grading Rubric
-
-| Category | Weight | Description |
-|----------|--------|-------------|
-| **Feature Depth** | 30% | How well-built and polished are your features? Do they handle edge cases? Are they fully functional end-to-end? |
-| **Feature Breadth** | 25% | How many meaningful features did you add? Quantity matters, but only if the features work. |
-| **Presentation & Demo** | 20% | Clear explanation of what you built, live demo, and discussion of your development process with AI agents. |
-| **Code Quality & Security** | 15% | Clean, readable code. Proper input validation. No obvious security vulnerabilities (XSS, injection, exposed secrets, etc.). |
-| **AI Tool Usage** | 10% | Demonstrated effective use of AI coding agents. Briefly document which tools you used and how they helped. |
-
-### Bonus Points
-
-| Bonus | Points | Description |
-|-------|--------|-------------|
-| **Mobile App (Android)** | +10% | Ship a working Android app using React Native, Capacitor, or similar |
-| **Mobile App (iOS)** | +10% | Ship a working iOS app using React Native, Capacitor, or similar |
-| **Deployed/Hosted** | +5% | App is live and accessible via a public URL (Vercel, Netlify, etc.) |
-
----
-
-## AI Agent Shortcomings (Read This!)
-
-AI coding agents are powerful, but they have known problems. **Part of your job is to review and fix the code they generate.** Submitting AI-generated code with these issues will result in point deductions.
-
-### Verbose / Over-Engineered Code
-
-AI agents tend to over-abstract and over-engineer. They'll create unnecessary helper functions, add layers of indirection, and write 50 lines where 10 would do. They also love adding unsolicited comments, docstrings, and type annotations to code that doesn't need them.
-
-**Your responsibility**: Keep code simple and concise. If a helper function is only used once, inline it. Remove unnecessary abstractions. Don't let the agent turn a simple feature into an enterprise architecture.
-
-### Excessive Defensive Programming
-
-Agents add try/catch blocks, null checks, fallback values, and error handling for scenarios that will never happen. They validate inputs that are already guaranteed by the framework. They hide errors by initializing variables with an empty list.
-
-**Your responsibility**: Only validate at system boundaries (user input, external APIs). Trust internal code and framework guarantees. Remove unnecessary error handling that obscures the actual logic.
-
-### Destructive Actions / Deleting Your Code
-
-AI agents can and will occasionally **delete or overwrite your existing code** while making changes. They may remove files, replace working implementations, or break features that were already complete. This can be devastating if you don't have a recent commit to fall back on.
-
-**Your responsibility**: **Commit early and commit often.** Make small, frequent git commits so you can always roll back. Before letting an agent make large changes, commit your current working state. Review diffs carefully before accepting changes.
-
-### Outdated Package Knowledge
-
-AI models have training data cutoffs. They may suggest deprecated APIs, old package versions, or patterns that are no longer best practice. They might install packages that have been renamed, abandoned, or have known vulnerabilities.
-
-**Your responsibility**: Check that packages and APIs are current. Verify suggestions against official documentation. Run `npm audit` periodically to catch vulnerability issues.
-
-### Leaking API Keys and Secrets
-
-If you integrate third-party services (Firebase, OpenAI, etc.), AI agents will often **hardcode API keys directly into your source code**. If you push this to a public GitHub repo, your keys are now exposed to the entire internet.
-
-**Your responsibility**: Never commit API keys or secrets to your repository. Use environment variables (`.env` files) and add `.env` to your `.gitignore`. If you accidentally push a key, **revoke it immediately** and generate a new one.
-
-> **Bottom line**: AI agents are your collaborator, not your replacement. You are expected to **review, clean up, and take ownership** of all code in your submission. "The AI wrote it" is not an excuse for bad code.
-
----
-
-## AI Coding Agents (Free for Students)
-
-A major part of this project is learning to use AI coding agents effectively. The following tools are **free for students** with a `.edu` email address:
-
-### Cursor
-
-- **Website**: [cursor.com](https://cursor.com)
-- **What it is**: An AI-powered code editor (fork of VS Code) with built-in chat, autocomplete, and multi-file editing
-- **Free for students**: Sign up with your `.edu` email for a free Pro subscription through GitHub Education
-- **Best for**: Inline code generation, refactoring, and codebase-wide edits
-
-### GitHub Copilot
-
-- **Website**: [github.com/features/copilot](https://github.com/features/copilot)
-- **What it is**: AI pair programmer that integrates into VS Code, JetBrains, and other editors
-- **Free for students**: Free through the [GitHub Student Developer Pack](https://education.github.com/pack) with your `.edu` email
-- **Best for**: Code autocomplete, inline suggestions, and quick boilerplate generation
-
-### Google Gemini
-
-- **Website**: [gemini.google.com](https://gemini.google.com)
-- **What it is**: Google's AI assistant with code generation, explanation, and debugging capabilities
-- **Free for students**: Google Workspace for Education provides access with your `.edu` email. Gemini Code Assist is also available free in VS Code and JetBrains.
-- **Best for**: Code generation from descriptions, debugging help, and explaining unfamiliar code
-
-### Claude / Claude Code
-
-- **Website**: [claude.ai](https://claude.ai)
-- **What it is**: Anthropic's AI assistant with strong coding capabilities. Claude Code is a CLI-based coding agent.
-- **Best for**: Complex multi-step tasks, code review, and architectural planning
-
-### Other Tools
-
-- **Windsurf** - AI-powered editor similar to Cursor
-- **Cline / Roo Code** - Open-source AI coding agents for VS Code
-- **ChatGPT** - OpenAI's general purpose assistant with code capabilities
-- **v0.dev** - AI UI component generator by Vercel (great for React/Tailwind)
-
-> **Tip**: You don't have to pick just one. Many developers use multiple AI tools together - for example, Cursor for writing code and Claude for planning architecture.
-
----
-
-
-## License
-
-This project is for educational purposes as part of UCR CS205 (Fall 2026).
+Health data stays in the browser's `localStorage` unless you choose to import or save a JSON file. Imports are validated before use. The project contains no API keys or secrets, and React escapes rendered text by default.
