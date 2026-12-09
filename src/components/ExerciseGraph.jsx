@@ -23,7 +23,7 @@ function ExerciseGraph({ weeklyData }) {
   const maxDuration = Math.max(60, ...weeklyData.map((day) => day.durationMinutes))
 
   return (
-    <section className="rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
+    <section className="min-w-0 rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
       <h2 className="mb-1 text-xl font-semibold text-gray-800 dark:text-slate-100">
         Exercise Duration — Last 7 Days
       </h2>

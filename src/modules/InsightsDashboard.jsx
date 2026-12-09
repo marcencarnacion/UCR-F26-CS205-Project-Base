@@ -28,7 +28,7 @@ function CorrelationChart({
   const gridColor = isDark ? '#475569' : '#d1d5db'
 
   return (
-    <section className="rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
+    <section className="min-w-0 rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
       <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-100">{title}</h2>
       <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">{description}</p>
       {!data.hasEnoughData ? (
@@ -42,7 +42,7 @@ function CorrelationChart({
             <span>Paired days: <strong>{data.days}</strong></span>
           </div>
           <ResponsiveContainer width="100%" height={250}>
-            <ScatterChart margin={{ top: 8, right: 16, bottom: 12, left: 4 }}>
+            <ScatterChart margin={{ top: 8, right: 16, bottom: 12, left: 4 }} accessibilityLayer>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
               <XAxis
                 type="number"
@@ -117,7 +117,7 @@ function InsightsDashboard() {
               Explore how recorded health habits relate to your daily average mood.
             </p>
           </div>
-          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
+          <label className="flex min-h-11 items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
             <input
               type="checkbox"
               checked={includeDemo}

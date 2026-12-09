@@ -41,10 +41,10 @@ function WeeklyGraph() {
   }, [moodEntries])
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
+    <div className="min-w-0 bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
       <h3 className="text-xl font-semibold text-gray-800 dark:text-slate-100 mb-4">Last 7 Days – Average Mood</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={weeklyData}>
+        <BarChart data={weeklyData} accessibilityLayer>
           <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
           <XAxis dataKey="day" tick={{ fill: chartText }} />
           <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: chartText }} />

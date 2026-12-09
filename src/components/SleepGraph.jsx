@@ -46,7 +46,7 @@ function SleepGraph() {
   const maxDuration = Math.max(10, ...weeklyData.map((day) => day.duration || 0))
 
   return (
-    <section className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
+    <section className="min-w-0 bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
       <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-100 mb-1">
         Sleep Duration — Last 7 Days
       </h2>
