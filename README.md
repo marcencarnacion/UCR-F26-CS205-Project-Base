@@ -71,6 +71,13 @@ npm test
 Tests cover tracker validation and calculations, calendar/statistics boundaries,
 correlation assumptions, streaks, demo data, and JSON import/export integrity.
 
+### Mobile and accessibility
+
+The interface adapts its navigation and layouts for phones, tablets, and desktop,
+with safe-area padding, touch-sized controls, visible keyboard focus, and
+screen-reader-enabled charts. Use a current Safari or mobile browser for device
+testing; this repository does not include physical-device or simulator tests.
+
 ## Data storage and dependency notes
 
 Health records and theme preferences are stored in browser `localStorage`. This is

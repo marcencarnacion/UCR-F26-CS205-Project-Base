@@ -67,6 +67,7 @@ function MoodTracker() {
           <button
             key={mood}
             onClick={() => handleSelectMood(mood)}
+            aria-pressed={selectedMood === mood}
             className={`flex-1 py-3 rounded-lg font-semibold border transition-colors ${
               selectedMood === mood
                 ? 'bg-indigo-600 text-white border-indigo-600'
@@ -176,13 +177,14 @@ function MoodTracker() {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => {
                     if (window.confirm('Delete this mood entry?')) {
                       deleteMoodEntry(entry.id)
                     }
                   }}
-                  className="text-red-500 hover:text-red-700 font-medium text-sm px-2 py-1 rounded hover:bg-red-50 transition-colors"
-                  title="Delete this entry"
+                  className="text-red-700 hover:text-red-800 font-medium text-sm px-2 py-1 rounded hover:bg-red-50 transition-colors dark:text-red-300 dark:hover:text-red-200"
+                  aria-label={`Delete mood entry from ${entry.date} at ${entry.time}`}
                 >
                   Delete
                 </button>

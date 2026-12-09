@@ -46,7 +46,7 @@ function DailyGraph() {
   const hasTodayData = dailyData.length > 0
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
+    <div className="min-w-0 bg-white dark:bg-slate-800 rounded-lg shadow-lg p-4 sm:p-6 transition-colors">
       <h3 className="text-xl font-semibold text-gray-800 dark:text-slate-100 mb-2">Today&apos;s Mood</h3>
       <p className="text-sm text-gray-500 dark:text-slate-400 mb-4">{todayStr}</p>
       {!hasTodayData && (
@@ -57,7 +57,7 @@ function DailyGraph() {
         </div>
       )}
       <ResponsiveContainer width="100%" height={300}>
-        <LineChart data={dailyData}>
+        <LineChart data={dailyData} accessibilityLayer>
           <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
           <XAxis dataKey="time" tick={{ fill: chartText }} />
           <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fill: chartText }} />

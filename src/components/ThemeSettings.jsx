@@ -57,7 +57,7 @@ function ThemeSettings() {
         <section
           id="theme-settings-panel"
           aria-labelledby="theme-settings-title"
-          className="absolute right-0 z-30 mt-3 w-[min(92vw,38rem)] rounded-xl border border-gray-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-800 sm:p-6"
+          className="theme-settings-panel absolute right-0 z-30 mt-3 w-[min(92vw,38rem)] rounded-xl border border-gray-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-800 sm:p-6"
         >
           <div className="mb-5 flex items-start justify-between gap-3">
             <div>

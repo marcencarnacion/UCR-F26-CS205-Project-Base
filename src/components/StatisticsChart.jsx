@@ -151,7 +151,7 @@ function StatisticsChart({ kind, data, hasObservations, includeDemo, waterUnit, 
   )
 
   return (
-    <section className="rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
+    <section className="min-w-0 rounded-lg bg-white p-4 shadow-lg transition-colors dark:bg-slate-800 sm:p-6">
       <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-100">{chart.title}</h2>
       <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">{chart.description}</p>
       {!rangeValid ? (

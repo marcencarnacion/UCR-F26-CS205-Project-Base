@@ -30,7 +30,7 @@ function AppView() {
   const { storageFailed } = useHealthData()
 
   return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-indigo-100 transition-colors dark:from-slate-950 dark:to-slate-900">
+      <div className="app-shell min-h-screen bg-gradient-to-br from-indigo-50 to-indigo-100 transition-colors dark:from-slate-950 dark:to-slate-900">
         <div className="container mx-auto px-4 py-6 sm:py-8 max-w-7xl">
           {storageFailed && (
             <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200" role="alert">
@@ -50,12 +50,16 @@ function AppView() {
           </header>
 
           <div className="mb-6 border-b border-gray-200 dark:border-slate-700">
-            <nav className="flex space-x-4 sm:space-x-8 overflow-x-auto" aria-label="Main navigation">
+            <nav
+              className="grid grid-cols-3 gap-1 md:grid-cols-5 lg:flex lg:gap-4 lg:overflow-x-auto"
+              aria-label="Main navigation"
+            >
               {tabs.map(({ id, label }) => (
                 <button
                   key={id}
                   onClick={() => setActiveTab(id)}
-                  className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                  aria-current={activeTab === id ? 'page' : undefined}
+                  className={`min-h-11 w-full rounded-t-lg border-b-2 px-2 py-2 text-center text-xs font-medium sm:text-sm lg:w-auto lg:whitespace-nowrap lg:rounded-none lg:px-1 lg:py-4 ${
                     activeTab === id
                       ? 'border-indigo-500 text-indigo-600 dark:border-indigo-400 dark:text-indigo-300'
                       : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:border-slate-600'
