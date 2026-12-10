@@ -1,105 +1,97 @@
-# CS205 Final Project (Fall 2026): AI-Assisted Feature Development
+# Health Tracking App
 
-## Overview
+A personal wellness tracker developed for the UCR CS205 final project. Log mood,
+sleep, water, and exercise; review trends; and manage your data on web, Android,
+and iOS.
 
-For this final project, you will use **AI coding agents** to extend a simple Mood Tracking web application into a more full-featured health and wellness platform. The base app lets users log their mood on a 1-5 scale, view daily/weekly graphs, and import/export data as JSON.
+**Live web app:** [ucr-f26-cs-205-project-base.vercel.app](https://ucr-f26-cs-205-project-base.vercel.app)
 
-Your job is to **leverage AI tools to plan, build, and ship new features** on top of this codebase. This project is less about writing every line by hand and more about learning to effectively collaborate with AI to produce quality software quickly.
+## Features
 
----
+- **Mood tracking:** 1–5 ratings, optional notes and tags, daily and weekly
+  charts, history, and a mood calendar.
+- **Sleep tracking:** bedtime, wake time, duration, and sleep quality.
+- **Water tracking:** log intake in ounces or milliliters and set a daily goal.
+- **Exercise tracking:** log workout type and duration, review activity, and
+  set an exercise goal.
+- **Dashboard and statistics:** daily progress, streaks, date-filtered summaries,
+  trends, mood extremes, and goal progress.
+- **Insights:** Pearson correlations between mood and sleep, water, and exercise,
+  plus mood averages by tag. Correlation indicates association, not causation.
+- **Themes:** light, dark, and system appearance; preset color schemes and a
+  custom accent color.
+- **Data management:** validated JSON import/export and clearly labeled,
+  removable simulated demo records.
+- **Responsive and accessible interface:** mobile-friendly navigation, safe-area
+  support, keyboard focus, and accessible charts.
+- **Native apps:** Android and iOS shells built around the same React app with
+  Capacitor.
 
-## Table of Contents
-- [Submission Guidelines](#submission-guidelines)
-- [Getting Started](#getting-started)
-- [Base App Overview](#base-app-overview)
-- [Project Structure](#project-structure)
-- [Feature Suggestions](#feature-suggestions)
-- [Grading Rubric](#grading-rubric)
-- [AI Agent Shortcomings (Read This!)](#ai-agent-shortcomings-read-this)
-- [AI Coding Agents (Free for Students)](#ai-coding-agents-free-for-students)
+## Technology
 
+| Area | Tools |
+| --- | --- |
+| Web UI | React 18, Vite 5, Tailwind CSS 3 |
+| Charts | Recharts |
+| Native apps | Capacitor 7.6.11, Android Gradle project, Xcode project |
+| Data | Browser `localStorage`; JSON file import/export |
+| Tests | Node.js built-in test runner |
 
----
-## Submission Guidelines
+## Run the web app
 
-1. **Code**: Push your final code to a GitHub repository and add [@FYYFU](https://github.com/FYYFU) as a collaborator
-2. **AI Usage Summary**: Include a brief section in your repo (e.g., `AI_USAGE.md`) describing:
-   - Which AI tools did you use?
-   - How they helped (planning, coding, debugging, etc.)
-   - Any limitations or issues you ran into
-3. **In-Person Presentation**: Prepare a short presentation with a live demo of your features.
-4. **Deadline**: See the course syllabus for the due date
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-- An AI coding agent (see [AI Coding Agents](#ai-coding-agents-free-for-students))
-
-### Installation
+Requirements: Node.js 18 or later and npm.
 
 ```bash
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
 ```
 
-Open your browser to `http://localhost:5173`.
+Open the local URL printed by Vite (by default, `http://localhost:5173`). Create a
+production build with `npm run build`.
 
-### Building for Production
+## Automated tests
 
-```bash
-npm run build
-```
-
-The built files will be in the `dist` directory.
-
-### Running tests
-
-Run the lightweight utility regression suite with Node.js's built-in test runner:
+Run the regression suite with:
 
 ```bash
 npm test
 ```
 
-Tests cover tracker validation and calculations, calendar/statistics boundaries,
-correlation assumptions, streaks, demo data, and JSON import/export integrity.
+It covers tracker validation and calculations, calendar and statistics
+boundaries, correlations, streaks, demo data, and JSON import/export integrity.
 
-### Mobile and accessibility
+## Android emulator
 
-The interface adapts its navigation and layouts for phones, tablets, and desktop,
-with safe-area padding, touch-sized controls, visible keyboard focus, and
-screen-reader-enabled charts. Use a current Safari or mobile browser for device
-testing; this repository does not include physical-device or simulator tests.
+The GitHub Actions workflow builds a **debug APK** when changes are pushed to
+`main` and can also be started manually.
 
-## iOS app (Capacitor)
+1. Open the repository’s [GitHub Actions](https://github.com/marcencarnacion/UCR-F26-CS205-Project-Base/actions) page and select a successful **Android Build** run.
+2. Download the `health-tracking-app-apk` artifact and unzip it to find
+   `app-debug.apk`.
+3. Start an Android emulator and install the APK using Android Platform Tools:
 
-Requirements: Xcode 16.2 or newer and CocoaPods. From the repository root:
+   ```bash
+   adb install app-debug.apk
+   ```
+
+4. Open **Health Tracking App** from the emulator’s app launcher.
+
+The workflow artifact is a debug build for testing, not a Play Store release.
+
+## iOS simulator
+
+Requirements: Xcode 16.2 or later and CocoaPods available as `pod` on `PATH`.
+From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run build
 npx cap sync ios
 npx cap open ios
 ```
 
-CocoaPods must be available as `pod` on `PATH`. If it was installed as a Ruby
-gem, add that installation's executable directory to `PATH`. If sync reports a
-Unicode locale error, rerun it with a UTF-8 locale, for example:
-
-```bash
-LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 npx cap sync ios
-```
-
-In Xcode, select the **App** scheme and an iPhone simulator, then run. A
-simulator build does not require Apple Developer signing or App Store setup. To
-build from the command line:
+In Xcode, select the **App** scheme and an iPhone simulator, then run. Simulator
+builds do not require Apple Developer signing. To build from the command line:
 
 ```bash
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
@@ -107,250 +99,53 @@ xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
   -derivedDataPath ios/App/DerivedData CODE_SIGNING_ALLOWED=NO build
 ```
 
-After changing web code, run `npm run build` and `npx cap sync ios` again before
-launching the native app. Xcode build output and local signing credentials are
-excluded from Git.
+After web changes, repeat `npm run build` and `npx cap sync ios`. If CocoaPods
+reports a Unicode locale error, rerun sync with a UTF-8 locale:
 
-## Data storage and dependency notes
-
-Health records and theme preferences are stored in browser `localStorage`. This is
-device- and browser-specific, can be cleared by the browser or user, and is not
-encrypted. Exported JSON files are also unencrypted and may contain sensitive
-health information; keep them somewhere private. The app has no cloud backup or
-cross-device synchronization. On iOS, records are stored in the app's WKWebView
-storage and are lost if the app is removed or its data is cleared. iOS direct
-file auto-save is not available in every WebView; use the manual JSON
-import/export controls and verify file access on the target iOS version.
-
-The current development dependency audit reports vulnerabilities in Vite
-(`5.4.21`, affected versions through `6.4.3`), esbuild (`0.21.5`, affected
-versions through `0.24.2`), and tar (`7.5.24`, affected versions through
-`8.0.1`). The Vite/esbuild advisory concerns requests and responses to the local
-development server; tar advisories include archive extraction path traversal
-and denial-of-service risks. These are development-tool dependencies; the
-production dependency audit reports zero vulnerabilities. The upgrades offered
-by the audit were not applied because the Vite fix requires a major-version
-change. Review compatible dependency updates before future development.
-
----
-
-## Android app
-
-To download and install the Android app:
-
-1. Open the repository's **Actions** tab on GitHub and select the latest successful **Android Build** run.
-2. In the run's **Artifacts** section, download `health-tracking-app-apk` and unzip it.
-3. On your Android device, open `app-debug.apk` and allow your browser or file manager to **install unknown apps** when prompted. Then confirm the installation.
-
----
-
-## Base App Overview
-
-The starter app is a **Mood Tracking** web app with the following features:
-
-- **Mood Logging** - Record mood on a 1-5 scale with automatic timestamps
-- **Daily Graph** - Line chart of mood entries throughout the current day
-- **Weekly Graph** - Bar chart of average daily mood over the last 7 days
-- **History View** - All-time mood entries organized by date
-- **Data Management** - Export/import mood data as JSON files
-- **Local Persistence** - Data saved to browser localStorage (no backend)
-
-### Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| UI Framework | React 18 |
-| Build Tool | Vite |
-| Styling | Tailwind CSS |
-| Charts | Recharts |
-| Storage | Browser localStorage |
-
----
-
-## Project Structure
-
-```
-src/
-├── modules/                      # Feature modules
-│   └── MoodTracker.jsx           # Mood tracking input and display
-├── components/                   # Reusable UI components
-│   ├── DailyGraph.jsx            # Daily analytics chart
-│   ├── WeeklyGraph.jsx           # Weekly analytics chart
-│   ├── HistoryView.jsx           # All-time history view
-│   └── FileManager.jsx           # Data import/export UI
-├── context/                      # State management
-│   └── HealthDataContext.jsx     # Central data store (React Context)
-├── utils/                        # Helper functions
-│   ├── helpers.js                # Date/time utilities
-│   ├── storage.js                # localStorage operations
-│   └── fileOperations.js         # File import/export logic
-├── App.jsx                       # Main app with tab navigation
-├── main.jsx                      # Entry point
-└── index.css                     # Global styles
+```bash
+LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 npx cap sync ios
 ```
 
-### Data Format
+Physical-device installation and distribution require Apple signing and
+provisioning, which are not configured in this project.
 
-```json
-{
-  "moodEntries": [
-    {
-      "id": 1705320000000,
-      "mood": 4,
-      "timestamp": "2024-01-15T12:00:00.000Z",
-      "time": "12:00 PM",
-      "date": "1/15/2024"
-    }
-  ]
-}
-```
----
+## Data, privacy, and limitations
 
-## Feature Suggestions
+- Records and theme preferences are stored locally in browser `localStorage`;
+  there is no account, backend, cloud backup, or device synchronization. Storage
+  is not encrypted, can be cleared by the user or browser, and may be removed
+  when a mobile app is uninstalled or its data is cleared.
+- JSON exports are unencrypted and may contain sensitive wellness information.
+  Store exported files privately. Import validates data and asks before replacing
+  existing records.
+- Demo entries are simulated, labeled as demo data, and can be removed without
+  deleting personal records. Insights can include or exclude them; they are
+  excluded from correlations by default.
+- File-system access and automatic file saving vary by browser and WebView.
+  Manual JSON import/export is available, but file-picker behavior should be
+  checked on the target device.
+- Correlations are descriptive, based on the app’s recorded and paired data;
+  they do not establish cause and effect. The app is for personal tracking, not
+  medical diagnosis or treatment.
+- Emulator and simulator success does not guarantee behavior on every physical
+  device. The project does not include signed mobile-store releases.
 
-The base app is intentionally minimal. Here are some ideas to get you started, organized by category. You are **not limited to this list** - creative and original features are encouraged.
+The latest full `npm audit` reports **3 development-dependency vulnerabilities**:
+one moderate finding in esbuild (`0.21.5`, used through Vite `5.4.21`) and two
+high findings in tar (`7.5.24`). The reported issues concern the development
+server and archive extraction/resource handling. The production-only
+`npm audit --omit=dev` reports zero vulnerabilities. No forced major dependency
+upgrade has been applied; review compatible fixes before future development.
 
-### New Trackers
+## Team contributions
 
-Extend beyond mood tracking into a broader health/wellness platform:
+Feature-level attribution below follows implementation commit authors in the
+repository history; merge commits are not counted as separate contributions.
 
-- **Sleep Tracker** - Log hours slept, sleep quality, bedtime/wake time
-- **Water Intake** - Track daily water consumption with goal setting
-- **Exercise Log** - Record workouts, duration, calories burned
-- **Meal/Nutrition Tracker** - Log meals, calorie counting
-- **Medication Reminders** - Track medications and dosage schedules
-- **Journal/Notes** - Free-form text entries attached to mood logs
-
-### Better Analytics
-
-- **Monthly/yearly trend charts** with date range selectors
-- **Correlation analysis** - e.g., does sleep affect mood?
-- **Streaks and goals** - track consistency and daily goals
-- **Statistics dashboard** - averages, best/worst days, patterns
-- **Mood calendar heatmap** - GitHub-style contribution grid for mood
-
-### User Experience
-
-- **Dark mode** toggle
-- **Custom themes** and color schemes
-- **Onboarding flow** for new users
-- **Responsive mobile design** improvements
-- **Accessibility improvements** (screen reader support, keyboard navigation)
-- **Notifications/reminders** to log mood at set times
-- **Multi-language support** (i18n)
-
-### Backend and Data
-
-- **User authentication** - login/signup with email or OAuth
-- **Cloud database** - store data server-side (Firebase, Supabase, etc.)
-- **Multi-device sync** - access data from any device
-- **Data encryption** - protect sensitive health data
-- **REST API** - build a proper backend with Express, FastAPI, etc.
-- **Social features** - share mood summaries, group challenges
-
----
-
-## Grading Rubric
-
-| Category | Weight | Description |
-|----------|--------|-------------|
-| **Feature Depth** | 30% | How well-built and polished are your features? Do they handle edge cases? Are they fully functional end-to-end? |
-| **Feature Breadth** | 25% | How many meaningful features did you add? Quantity matters, but only if the features work. |
-| **Presentation & Demo** | 20% | Clear explanation of what you built, live demo, and discussion of your development process with AI agents. |
-| **Code Quality & Security** | 15% | Clean, readable code. Proper input validation. No obvious security vulnerabilities (XSS, injection, exposed secrets, etc.). |
-| **AI Tool Usage** | 10% | Demonstrated effective use of AI coding agents. Briefly document which tools you used and how they helped. |
-
-### Bonus Points
-
-| Bonus | Points | Description |
-|-------|--------|-------------|
-| **Mobile App (Android)** | +10% | Ship a working Android app using React Native, Capacitor, or similar |
-| **Mobile App (iOS)** | +10% | Ship a working iOS app using React Native, Capacitor, or similar |
-| **Deployed/Hosted** | +5% | App is live and accessible via a public URL (Vercel, Netlify, etc.) |
-
----
-
-## AI Agent Shortcomings (Read This!)
-
-AI coding agents are powerful, but they have known problems. **Part of your job is to review and fix the code they generate.** Submitting AI-generated code with these issues will result in point deductions.
-
-### Verbose / Over-Engineered Code
-
-AI agents tend to over-abstract and over-engineer. They'll create unnecessary helper functions, add layers of indirection, and write 50 lines where 10 would do. They also love adding unsolicited comments, docstrings, and type annotations to code that doesn't need them.
-
-**Your responsibility**: Keep code simple and concise. If a helper function is only used once, inline it. Remove unnecessary abstractions. Don't let the agent turn a simple feature into an enterprise architecture.
-
-### Excessive Defensive Programming
-
-Agents add try/catch blocks, null checks, fallback values, and error handling for scenarios that will never happen. They validate inputs that are already guaranteed by the framework. They hide errors by initializing variables with an empty list.
-
-**Your responsibility**: Only validate at system boundaries (user input, external APIs). Trust internal code and framework guarantees. Remove unnecessary error handling that obscures the actual logic.
-
-### Destructive Actions / Deleting Your Code
-
-AI agents can and will occasionally **delete or overwrite your existing code** while making changes. They may remove files, replace working implementations, or break features that were already complete. This can be devastating if you don't have a recent commit to fall back on.
-
-**Your responsibility**: **Commit early and commit often.** Make small, frequent git commits so you can always roll back. Before letting an agent make large changes, commit your current working state. Review diffs carefully before accepting changes.
-
-### Outdated Package Knowledge
-
-AI models have training data cutoffs. They may suggest deprecated APIs, old package versions, or patterns that are no longer best practice. They might install packages that have been renamed, abandoned, or have known vulnerabilities.
-
-**Your responsibility**: Check that packages and APIs are current. Verify suggestions against official documentation. Run `npm audit` periodically to catch vulnerability issues.
-
-### Leaking API Keys and Secrets
-
-If you integrate third-party services (Firebase, OpenAI, etc.), AI agents will often **hardcode API keys directly into your source code**. If you push this to a public GitHub repo, your keys are now exposed to the entire internet.
-
-**Your responsibility**: Never commit API keys or secrets to your repository. Use environment variables (`.env` files) and add `.env` to your `.gitignore`. If you accidentally push a key, **revoke it immediately** and generate a new one.
-
-> **Bottom line**: AI agents are your collaborator, not your replacement. You are expected to **review, clean up, and take ownership** of all code in your submission. "The AI wrote it" is not an excuse for bad code.
-
----
-
-## AI Coding Agents (Free for Students)
-
-A major part of this project is learning to use AI coding agents effectively. The following tools are **free for students** with a `.edu` email address:
-
-### Cursor
-
-- **Website**: [cursor.com](https://cursor.com)
-- **What it is**: An AI-powered code editor (fork of VS Code) with built-in chat, autocomplete, and multi-file editing
-- **Free for students**: Sign up with your `.edu` email for a free Pro subscription through GitHub Education
-- **Best for**: Inline code generation, refactoring, and codebase-wide edits
-
-### GitHub Copilot
-
-- **Website**: [github.com/features/copilot](https://github.com/features/copilot)
-- **What it is**: AI pair programmer that integrates into VS Code, JetBrains, and other editors
-- **Free for students**: Free through the [GitHub Student Developer Pack](https://education.github.com/pack) with your `.edu` email
-- **Best for**: Code autocomplete, inline suggestions, and quick boilerplate generation
-
-### Google Gemini
-
-- **Website**: [gemini.google.com](https://gemini.google.com)
-- **What it is**: Google's AI assistant with code generation, explanation, and debugging capabilities
-- **Free for students**: Google Workspace for Education provides access with your `.edu` email. Gemini Code Assist is also available free in VS Code and JetBrains.
-- **Best for**: Code generation from descriptions, debugging help, and explaining unfamiliar code
-
-### Claude / Claude Code
-
-- **Website**: [claude.ai](https://claude.ai)
-- **What it is**: Anthropic's AI assistant with strong coding capabilities. Claude Code is a CLI-based coding agent.
-- **Best for**: Complex multi-step tasks, code review, and architectural planning
-
-### Other Tools
-
-- **Windsurf** - AI-powered editor similar to Cursor
-- **Cline / Roo Code** - Open-source AI coding agents for VS Code
-- **ChatGPT** - OpenAI's general purpose assistant with code capabilities
-- **v0.dev** - AI UI component generator by Vercel (great for React/Tailwind)
-
-> **Tip**: You don't have to pick just one. Many developers use multiple AI tools together - for example, Cursor for writing code and Claude for planning architecture.
-
----
-
-
-## License
-
-This project is for educational purposes as part of UCR CS205 (Fall 2026).
+- **Marc Encarnacion:** dark mode, sleep/water/exercise tracking, mood calendar,
+  demo data, statistics dashboard, custom themes, security and data-validation
+  improvements, regression tests, mobile responsiveness and accessibility, and
+  iOS integration.
+- **Nashwaan:** mood notes and tags, correlation insights, streaks and goals,
+  Android packaging, navigation and data-layer improvements, and dependency
+  audit cleanup.

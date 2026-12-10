@@ -18,6 +18,20 @@ android/.gradle/
 android/**/build/
 android/local.properties
 
+# Local deployment metadata and signing credentials
+.vercel/
+*.jks
+*.keystore
+*.p12
+*.p8
+*.key
+*.pem
+**/key.properties
+
+# Xcode per-user state
+**/xcuserdata/
+*.xcuserstate
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
