@@ -78,13 +78,49 @@ with safe-area padding, touch-sized controls, visible keyboard focus, and
 screen-reader-enabled charts. Use a current Safari or mobile browser for device
 testing; this repository does not include physical-device or simulator tests.
 
+## iOS app (Capacitor)
+
+Requirements: Xcode 16.2 or newer and CocoaPods. From the repository root:
+
+```bash
+npm install
+npm run build
+npx cap sync ios
+npx cap open ios
+```
+
+CocoaPods must be available as `pod` on `PATH`. If it was installed as a Ruby
+gem, add that installation's executable directory to `PATH`. If sync reports a
+Unicode locale error, rerun it with a UTF-8 locale, for example:
+
+```bash
+LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 npx cap sync ios
+```
+
+In Xcode, select the **App** scheme and an iPhone simulator, then run. A
+simulator build does not require Apple Developer signing or App Store setup. To
+build from the command line:
+
+```bash
+xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
+  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+  -derivedDataPath ios/App/DerivedData CODE_SIGNING_ALLOWED=NO build
+```
+
+After changing web code, run `npm run build` and `npx cap sync ios` again before
+launching the native app. Xcode build output and local signing credentials are
+excluded from Git.
+
 ## Data storage and dependency notes
 
 Health records and theme preferences are stored in browser `localStorage`. This is
 device- and browser-specific, can be cleared by the browser or user, and is not
 encrypted. Exported JSON files are also unencrypted and may contain sensitive
 health information; keep them somewhere private. The app has no cloud backup or
-cross-device synchronization.
+cross-device synchronization. On iOS, records are stored in the app's WKWebView
+storage and are lost if the app is removed or its data is cleared. iOS direct
+file auto-save is not available in every WebView; use the manual JSON
+import/export controls and verify file access on the target iOS version.
 
 The current development dependency audit reports vulnerabilities in Vite
 (`5.4.21`, affected versions through `6.4.3`), esbuild (`0.21.5`, affected

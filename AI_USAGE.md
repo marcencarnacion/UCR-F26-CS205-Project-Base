@@ -17,9 +17,15 @@ focused changes to navigation, safe-area handling, touch targets, focus states,
 and chart accessibility. Physical iOS/Android devices and native WebViews were
 not available for this review.
 
+For the iOS integration phase, Copilot helped install the matching Capacitor
+iOS platform, generate and synchronize the native Xcode project, review its
+storage and file-handling constraints, and document simulator build steps. The
+project was built for the iPhone 16 Pro simulator without Apple signing; file
+import/export and keyboard behavior were not manually exercised on a device.
+
 AI suggestions were reviewed against the existing code and project requirements.
-The test suite, production build, dependency audit, and browser viewport checks
-were run as automated checks; they do not replace manual code review or testing
-on Safari, iOS, and Android. AI output can be incomplete or incorrect, so
-changes—especially validation, data handling, and security-sensitive
-behavior—must be verified before release.
+The test suite, production build, dependency audit, browser viewport checks, and
+iOS simulator build were run as automated checks; they do not replace manual
+code review or testing on Safari, iOS, and Android. AI output can be incomplete
+or incorrect, so changes—especially validation, data handling, and
+security-sensitive behavior—must be verified before release.
